@@ -1,0 +1,38 @@
+[
+  {
+    "definition": "aryon-deny-inbound-udp",
+    "status": 201
+  },
+  {
+    "assignment": "aryon-deny-inbound-udp",
+    "scope": "subscription",
+    "status": 201
+  },
+  {
+    "definition": "aryon-deny-source-ip",
+    "status": 201
+  },
+  {
+    "assignment": "aryon-deny-source-ip",
+    "scope": "subscription",
+    "status": 201
+  },
+  {
+    "definition": "aryon-deny-address-space-ip",
+    "status": 201
+  },
+  {
+    "assignment": "aryon-deny-address-space-ip",
+    "scope": "subscription",
+    "status": 201
+  },
+  {
+    "definition": "aryon-deny-prohibited-users",
+    "status": 201
+  },
+  {
+    "assignment": "aryon-deny-prohibited-users",
+    "scope": "subscription",
+    "status": 201
+  }
+]

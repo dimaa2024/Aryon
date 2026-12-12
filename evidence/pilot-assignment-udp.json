@@ -1,0 +1,34 @@
+{
+  "status": 201,
+  "body": {
+    "properties": {
+      "displayName": "Isolated pilot: udp",
+      "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-inbound-udp",
+      "definitionVersion": "1.*.*",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp",
+      "parameters": {},
+      "metadata": {
+        "createdFor": "aryon-assessment-dima",
+        "createdBy": "5a888724-73ba-451f-a3e8-47f299c004c6",
+        "createdOn": "2026-12-12T18:36:39.2732791Z",
+        "updatedBy": "5a888724-73ba-451f-a3e8-47f299c004c6",
+        "updatedOn": "2026-12-12T19:12:32.8713682Z"
+      },
+      "enforcementMode": "Default"
+    },
+    "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/providers/Microsoft.Authorization/policyAssignments/aryon-test-udp",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "name": "aryon-test-udp",
+    "systemData": {
+      "createdBy": "aldowskid@gmail.com",
+      "createdByType": "User",
+      "createdAt": "2026-12-12T18:36:39.2424613Z",
+      "lastModifiedBy": "aldowskid@gmail.com",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-12T19:12:32.847406Z"
+    }
+  },
+  "requestId": "b734d084-6f00-475b-b0c3-54824615b0a3",
+  "correlationId": "b734d084-6f00-475b-b0c3-54824615b0a3",
+  "observedAtUtc": "2026-12-12T19:12:33.002804+00:00"
+}

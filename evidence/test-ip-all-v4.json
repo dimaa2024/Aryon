@@ -1,0 +1,157 @@
+{
+  "case": "ip-all-v4",
+  "policy": "ip",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/securityRules/child",
+  "expected": "deny",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Tcp",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "0.0.0.0/0"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "RequestDisallowedByPolicy",
+        "target": "child",
+        "message": "Resource 'child' was disallowed by policy. Reasons: 'Denies Inbound Allow NSG rules whose source contains 14.15.16.17: the literal, any CIDR covering it, the same inside sourceAddressPrefixes[], the wildcard, or a listed tag (default: Internet). Companion policy aryon-deny-address-space-ip closes the VirtualNetwork-tag / ASG path.'. See error details for policy resource IDs.",
+        "additionalInfo": [
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "targetValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                    "path": "properties.direction",
+                    "expressionValue": "Inbound",
+                    "targetValue": "Inbound",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                    "path": "properties.access",
+                    "expressionValue": "Allow",
+                    "targetValue": "Allow",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Value",
+                    "expression": "[ipRangeContains(if(and(not(empty(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''))), contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ':'))), coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                    "expressionValue": true,
+                    "targetValue": "True",
+                    "operator": "Equals"
+                  }
+                ]
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-source-ip",
+              "policyDefinitionName": "aryon-deny-source-ip",
+              "policyDefinitionDisplayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/providers/Microsoft.Authorization/policyAssignments/aryon-test-ip",
+              "policyAssignmentName": "aryon-test-ip",
+              "policyAssignmentDisplayName": "Isolated pilot: ip",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip",
+              "policyAssignmentParameters": {
+                "blockedSourceTags": [
+                  "Internet"
+                ]
+              },
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          },
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "targetValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                    "path": "properties.direction",
+                    "expressionValue": "Inbound",
+                    "targetValue": "Inbound",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                    "path": "properties.access",
+                    "expressionValue": "Allow",
+                    "targetValue": "Allow",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Value",
+                    "expression": "[ipRangeContains(if(and(not(empty(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''))), contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ':'))), coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                    "expressionValue": true,
+                    "targetValue": "True",
+                    "operator": "Equals"
+                  }
+                ],
+                "reason": "Denies Inbound Allow NSG rules whose source contains 14.15.16.17: the literal, any CIDR covering it, the same inside sourceAddressPrefixes[], the wildcard, or a listed tag (default: Internet). Companion policy aryon-deny-address-space-ip closes the VirtualNetwork-tag / ASG path."
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-source-ip",
+              "policyDefinitionName": "aryon-deny-source-ip",
+              "policyDefinitionDisplayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-source-ip",
+              "policyAssignmentName": "aryon-deny-source-ip",
+              "policyAssignmentDisplayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+              "policyAssignmentParameters": {
+                "effect": "Deny",
+                "blockedSourceTags": [
+                  "Internet"
+                ]
+              },
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          }
+        ]
+      }
+    },
+    "requestId": "39755db4-9052-4f50-8a26-b6ced1838795",
+    "correlationId": "39755db4-9052-4f50-8a26-b6ced1838795"
+  },
+  "observedAtUtc": "2026-12-12T19:52:10.292958+00:00"
+}

@@ -1,0 +1,176 @@
+{
+  "properties": {
+    "displayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+    "description": "Denies Inbound Allow NSG rules whose source contains 14.15.16.17: the literal, any CIDR covering it, the same inside sourceAddressPrefixes[], the wildcard, or a listed tag (default: Internet). Companion policy aryon-deny-address-space-ip closes the VirtualNetwork-tag / ASG path.",
+    "policyType": "Custom",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": [
+          "Deny",
+          "Audit",
+          "Disabled"
+        ],
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Deny blocks the request; Audit only records it."
+        }
+      },
+      "blockedSourceTags": {
+        "type": "Array",
+        "defaultValue": [
+          "Internet"
+        ],
+        "metadata": {
+          "displayName": "Source tags that include 14.15.16.17",
+          "description": "Internet always includes public IPs. Add a service tag only if current service-tag data shows it covers the IP."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                    "equals": "Inbound"
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                    "equals": "Allow"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "value": "[coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), '')]",
+                            "equals": "*"
+                          },
+                          {
+                            "value": "[coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), '')]",
+                            "in": "[parameters('blockedSourceTags')]"
+                          },
+                          {
+                            "value": "[ipRangeContains(if(and(not(empty(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''))), contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ':'))), coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                            "equals": true
+                          }
+                        ]
+                      },
+                      {
+                        "count": {
+                          "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
+                          "where": {
+                            "anyOf": [
+                              {
+                                "value": "[current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]')]",
+                                "equals": "*"
+                              },
+                              {
+                                "value": "[current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]')]",
+                                "in": "[parameters('blockedSourceTags')]"
+                              },
+                              {
+                                "value": "[ipRangeContains(if(and(not(empty(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'))), contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), ':'))), current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                                "equals": true
+                              }
+                            ]
+                          }
+                        },
+                        "greater": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/networkSecurityGroups"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+                  "where": {
+                    "allOf": [
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].direction",
+                        "equals": "Inbound"
+                      },
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].access",
+                        "equals": "Allow"
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "value": "[coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), '')]",
+                                "equals": "*"
+                              },
+                              {
+                                "value": "[coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), '')]",
+                                "in": "[parameters('blockedSourceTags')]"
+                              },
+                              {
+                                "value": "[ipRangeContains(if(and(not(empty(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''))), contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), ':'))), coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                                "equals": true
+                              }
+                            ]
+                          },
+                          {
+                            "count": {
+                              "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
+                              "where": {
+                                "anyOf": [
+                                  {
+                                    "value": "[current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]')]",
+                                    "equals": "*"
+                                  },
+                                  {
+                                    "value": "[current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]')]",
+                                    "in": "[parameters('blockedSourceTags')]"
+                                  },
+                                  {
+                                    "value": "[ipRangeContains(if(and(not(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'))), contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), ':'))), current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                                    "equals": true
+                                  }
+                                ]
+                              }
+                            },
+                            "greater": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

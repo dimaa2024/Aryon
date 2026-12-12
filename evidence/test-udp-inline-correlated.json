@@ -1,0 +1,242 @@
+{
+  "case": "udp-inline-correlated",
+  "policy": "udp",
+  "path": "inline",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "securityRules": [
+        {
+          "name": "in-tcp",
+          "properties": {
+            "protocol": "Tcp",
+            "direction": "Inbound",
+            "access": "Allow",
+            "priority": 1000,
+            "sourcePortRange": "*",
+            "destinationPortRange": "443",
+            "destinationAddressPrefix": "*",
+            "sourceAddressPrefix": "10.0.0.1/32"
+          }
+        },
+        {
+          "name": "out-udp",
+          "properties": {
+            "protocol": "Udp",
+            "direction": "Outbound",
+            "access": "Allow",
+            "priority": 1100,
+            "sourcePortRange": "*",
+            "destinationPortRange": "443",
+            "destinationAddressPrefix": "*",
+            "sourceAddressPrefix": "10.0.0.1/32"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "name": "test-udp",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp",
+      "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "location": "eastus",
+      "tags": {
+        "createdFor": "aryon-assessment-dima"
+      },
+      "properties": {
+        "provisioningState": "Updating",
+        "resourceGuid": "cd53bc98-28be-477c-9b46-da02b0169e9f",
+        "securityRules": [
+          {
+            "name": "in-tcp",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/in-tcp",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "443",
+              "sourceAddressPrefix": "10.0.0.1/32",
+              "destinationAddressPrefix": "*",
+              "priority": 1000,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "out-udp",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/out-udp",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "443",
+              "sourceAddressPrefix": "10.0.0.1/32",
+              "destinationAddressPrefix": "*",
+              "priority": 1100,
+              "protocol": "Udp",
+              "access": "Allow",
+              "direction": "Outbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          }
+        ],
+        "defaultSecurityRules": [
+          {
+            "name": "AllowVnetInBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/AllowVnetInBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "VirtualNetwork",
+              "destinationAddressPrefix": "VirtualNetwork",
+              "priority": 65000,
+              "description": "Allow inbound traffic from all VMs in VNET",
+              "protocol": "*",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "AllowAzureLoadBalancerInBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "AzureLoadBalancer",
+              "destinationAddressPrefix": "*",
+              "priority": 65001,
+              "description": "Allow inbound traffic from azure load balancer",
+              "protocol": "*",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "DenyAllInBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/DenyAllInBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*",
+              "priority": 65500,
+              "description": "Deny all inbound traffic",
+              "protocol": "*",
+              "access": "Deny",
+              "direction": "Inbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "AllowVnetOutBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/AllowVnetOutBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "VirtualNetwork",
+              "destinationAddressPrefix": "VirtualNetwork",
+              "priority": 65000,
+              "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+              "protocol": "*",
+              "access": "Allow",
+              "direction": "Outbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "AllowInternetOutBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/AllowInternetOutBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "Internet",
+              "priority": 65001,
+              "description": "Allow outbound traffic from all VMs to Internet",
+              "protocol": "*",
+              "access": "Allow",
+              "direction": "Outbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          },
+          {
+            "name": "DenyAllOutBound",
+            "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/defaultSecurityRules/DenyAllOutBound",
+            "etag": "W/\"b0756bbb-ec7f-4626-bdac-c40ff0754871\"",
+            "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+            "properties": {
+              "provisioningState": "Updating",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*",
+              "priority": 65500,
+              "description": "Deny all outbound traffic",
+              "protocol": "*",
+              "access": "Deny",
+              "direction": "Outbound",
+              "sourcePortRanges": [],
+              "destinationPortRanges": [],
+              "sourceAddressPrefixes": [],
+              "destinationAddressPrefixes": []
+            }
+          }
+        ]
+      }
+    },
+    "requestId": "b3279cc4-4ef8-4f85-9240-967b45226025",
+    "correlationId": "79779942-4ec8-4114-9f57-462bc0fb2623"
+  },
+  "observedAtUtc": "2026-12-12T19:47:42.803277+00:00"
+}

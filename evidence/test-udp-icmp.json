@@ -1,0 +1,47 @@
+{
+  "case": "udp-icmp",
+  "policy": "udp",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/child",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Icmp",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "10.0.0.1/32"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "name": "child",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/child",
+      "etag": "W/\"69b948f4-7e10-4ef0-8d69-20ce80a88de5\"",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "properties": {
+        "provisioningState": "Updating",
+        "sourcePortRange": "*",
+        "destinationPortRange": "443",
+        "sourceAddressPrefix": "10.0.0.1/32",
+        "destinationAddressPrefix": "*",
+        "priority": 1000,
+        "protocol": "Icmp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRanges": [],
+        "destinationPortRanges": [],
+        "sourceAddressPrefixes": [],
+        "destinationAddressPrefixes": []
+      }
+    },
+    "requestId": "f7fb0945-26c0-4286-926d-3f21eee8c626",
+    "correlationId": "ce25d869-9adb-4d69-95e7-8d76aa7d3484"
+  },
+  "observedAtUtc": "2026-12-12T19:47:39.898319+00:00"
+}

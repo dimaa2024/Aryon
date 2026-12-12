@@ -1,0 +1,99 @@
+{
+  "case": "user-inline-blocked-id",
+  "policy": "user",
+  "path": "inline",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user",
+  "expected": "deny",
+  "passed": true,
+  "request": {
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "securityRules": [
+        {
+          "name": "inline",
+          "properties": {
+            "protocol": "Tcp",
+            "direction": "Inbound",
+            "access": "Allow",
+            "priority": 1000,
+            "sourcePortRange": "*",
+            "destinationPortRange": "443",
+            "destinationAddressPrefix": "*",
+            "sourceAddressPrefix": "10.0.0.1/32"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "RequestDisallowedByPolicy",
+        "target": "test-user",
+        "message": "Resource 'test-user' was disallowed by policy. Policy identifiers: '[{\"policyAssignment\":{\"name\":\"Isolated pilot: user\",\"id\":\"/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/providers/Microsoft.Authorization/policyAssignments/aryon-test-user\"},\"policyDefinition\":{\"name\":\"Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)\",\"id\":\"/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users\",\"version\":\"1.0.0\"}}]'.",
+        "additionalInfo": [
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Value",
+                    "expression": "[tryGet(requestContext().identity, 'http://schemas.microsoft.com/identity/claims/objectidentifier')]",
+                    "expressionValue": "5a888724-73ba-451f-a3e8-47f299c004c6",
+                    "targetValue": [
+                      "5a888724-73ba-451f-a3e8-47f299c004c6"
+                    ],
+                    "operator": "In"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/networkSecurityGroups",
+                    "targetValue": "Microsoft.Network/networkSecurityGroups",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Count",
+                    "expression": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+                    "path": "properties.securityRules[*]",
+                    "expressionValue": 1,
+                    "targetValue": 0,
+                    "operator": "Greater"
+                  }
+                ]
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users",
+              "policyDefinitionName": "aryon-deny-prohibited-users",
+              "policyDefinitionDisplayName": "Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/providers/Microsoft.Authorization/policyAssignments/aryon-test-user",
+              "policyAssignmentName": "aryon-test-user",
+              "policyAssignmentDisplayName": "Isolated pilot: user",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user",
+              "policyAssignmentParameters": {
+                "blockedUserObjectIds": [
+                  "5a888724-73ba-451f-a3e8-47f299c004c6"
+                ]
+              },
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          }
+        ]
+      }
+    },
+    "requestId": "7d9add12-ac42-4c06-9faf-ae0d72e1d48f",
+    "correlationId": "7d9add12-ac42-4c06-9faf-ae0d72e1d48f"
+  },
+  "observedAtUtc": "2026-12-12T19:56:38.294303+00:00"
+}

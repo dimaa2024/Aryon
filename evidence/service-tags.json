@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "body": {
+    "changeNumber": "243",
+    "tagCount": 1595,
+    "tagsCoveringProhibitedIp": []
+  },
+  "requestId": "d19fc377-1e0f-4d31-99ed-76db240b93e0",
+  "correlationId": "707cb4d8-6696-4876-8748-e9a18a7e66ce",
+  "checkedAtUtc": "2026-12-12T19:46:55.027401+00:00"
+}

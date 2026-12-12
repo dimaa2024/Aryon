@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "body": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,givenName,surname)/$entity",
+    "id": "5a888724-73ba-451f-a3e8-47f299c004c6",
+    "givenName": "Dima",
+    "surname": "Aldowski"
+  },
+  "requestId": null,
+  "correlationId": null,
+  "checkedAtUtc": "2026-12-12T19:46:53.518855+00:00"
+}

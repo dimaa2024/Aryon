@@ -1,0 +1,47 @@
+{
+  "case": "ip-regional-tag",
+  "policy": "ip",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/securityRules/child",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Tcp",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "AzureCloud.eastus"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "name": "child",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/securityRules/child",
+      "etag": "W/\"d84a44e7-51c1-48b5-af1f-ff8ef8e68168\"",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "properties": {
+        "provisioningState": "Updating",
+        "sourcePortRange": "*",
+        "destinationPortRange": "443",
+        "sourceAddressPrefix": "AzureCloud.eastus",
+        "destinationAddressPrefix": "*",
+        "priority": 1000,
+        "protocol": "Tcp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRanges": [],
+        "destinationPortRanges": [],
+        "sourceAddressPrefixes": [],
+        "destinationAddressPrefixes": []
+      }
+    },
+    "requestId": "352adfe8-4466-470f-a2f2-ddcc4234c308",
+    "correlationId": "f747b794-c1be-4ca3-bf80-5339278e767e"
+  },
+  "observedAtUtc": "2026-12-12T19:53:34.980507+00:00"
+}

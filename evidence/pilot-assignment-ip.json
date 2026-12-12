@@ -1,0 +1,40 @@
+{
+  "status": 201,
+  "body": {
+    "properties": {
+      "displayName": "Isolated pilot: ip",
+      "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-source-ip",
+      "definitionVersion": "1.*.*",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip",
+      "parameters": {
+        "blockedSourceTags": {
+          "value": [
+            "Internet"
+          ]
+        }
+      },
+      "metadata": {
+        "createdFor": "aryon-assessment-dima",
+        "createdBy": "5a888724-73ba-451f-a3e8-47f299c004c6",
+        "createdOn": "2026-12-12T18:36:59.309666Z",
+        "updatedBy": "5a888724-73ba-451f-a3e8-47f299c004c6",
+        "updatedOn": "2026-12-12T19:12:33.5820429Z"
+      },
+      "enforcementMode": "Default"
+    },
+    "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/providers/Microsoft.Authorization/policyAssignments/aryon-test-ip",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "name": "aryon-test-ip",
+    "systemData": {
+      "createdBy": "aldowskid@gmail.com",
+      "createdByType": "User",
+      "createdAt": "2026-12-12T18:36:59.2819373Z",
+      "lastModifiedBy": "aldowskid@gmail.com",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-12T19:12:33.5367855Z"
+    }
+  },
+  "requestId": "79b485e0-d504-4927-afed-68a003fedd76",
+  "correlationId": "79b485e0-d504-4927-afed-68a003fedd76",
+  "observedAtUtc": "2026-12-12T19:12:33.713599+00:00"
+}

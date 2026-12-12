@@ -1,0 +1,50 @@
+{
+  "case": "addr-vnet-safe",
+  "policy": "addr",
+  "path": "virtualNetworks",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/virtualNetworks/test-vnet-safe",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "addressSpace": {
+        "addressPrefixes": [
+          "10.60.0.0/16"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "name": "test-vnet-safe",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/virtualNetworks/test-vnet-safe",
+      "etag": "W/\"93bfea61-44f6-4593-bddc-eb18280048f4\"",
+      "type": "Microsoft.Network/virtualNetworks",
+      "location": "eastus",
+      "tags": {
+        "createdFor": "aryon-assessment-dima"
+      },
+      "properties": {
+        "provisioningState": "Updating",
+        "resourceGuid": "ebedca11-1e8d-42c4-9193-a34807566262",
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.60.0.0/16"
+          ]
+        },
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [],
+        "virtualNetworkPeerings": [],
+        "enableDdosProtection": false
+      }
+    },
+    "requestId": "6ca00156-e7bd-4a2a-afd5-598983defbed",
+    "correlationId": "6348f7d7-7b75-405e-9a95-af88d416aa02"
+  },
+  "observedAtUtc": "2026-12-12T19:55:01.288946+00:00"
+}

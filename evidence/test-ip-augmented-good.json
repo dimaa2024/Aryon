@@ -1,0 +1,52 @@
+{
+  "case": "ip-augmented-good",
+  "policy": "ip",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/securityRules/child",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Tcp",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefixes": [
+        "10.0.0.1/32",
+        "14.15.16.18/32"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "name": "child",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/securityRules/child",
+      "etag": "W/\"363864d7-1f8b-4d40-9c1e-98fc144c9bd0\"",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "properties": {
+        "provisioningState": "Updating",
+        "sourcePortRange": "*",
+        "destinationPortRange": "443",
+        "destinationAddressPrefix": "*",
+        "priority": 1000,
+        "protocol": "Tcp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRanges": [],
+        "destinationPortRanges": [],
+        "sourceAddressPrefixes": [
+          "10.0.0.1/32",
+          "14.15.16.18/32"
+        ],
+        "destinationAddressPrefixes": []
+      }
+    },
+    "requestId": "fb87887a-8126-4f7c-ae53-2d21371c77af",
+    "correlationId": "290f2ffe-02f4-47d3-b98f-c80c401dec69"
+  },
+  "observedAtUtc": "2026-12-12T19:52:50.378205+00:00"
+}

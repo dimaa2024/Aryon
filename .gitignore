@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.azure/
+parameters.local.json
+evidence/archive/
+_to_delete/

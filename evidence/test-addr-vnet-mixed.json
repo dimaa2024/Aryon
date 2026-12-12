@@ -1,0 +1,118 @@
+{
+  "case": "addr-vnet-mixed",
+  "policy": "addr",
+  "path": "virtualNetworks",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/virtualNetworks/test-vnet-mixed",
+  "expected": "deny",
+  "passed": true,
+  "request": {
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "addressSpace": {
+        "addressPrefixes": [
+          "10.61.0.0/16",
+          "14.15.16.0/24"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "RequestDisallowedByPolicy",
+        "target": "test-vnet-mixed",
+        "message": "Resource 'test-vnet-mixed' was disallowed by policy. Reasons: 'Companion to aryon-deny-source-ip. The VirtualNetwork tag and source ASGs resolve to VNet and on-premises address space. Denying VNets and local network gateways whose space covers 14.15.16.17 keeps the IP out of those tags without banning them.'. See error details for policy resource IDs.",
+        "additionalInfo": [
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/virtualNetworks",
+                    "targetValue": "Microsoft.Network/virtualNetworks",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Count",
+                    "expression": "Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]",
+                    "path": "properties.addressSpace.addressPrefixes[*]",
+                    "expressionValue": 1,
+                    "targetValue": 0,
+                    "operator": "Greater"
+                  }
+                ]
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-address-space-ip",
+              "policyDefinitionName": "aryon-deny-address-space-ip",
+              "policyDefinitionDisplayName": "Deny address spaces containing 14.15.16.17",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Authorization/policyAssignments/aryon-test-addr",
+              "policyAssignmentName": "aryon-test-addr",
+              "policyAssignmentDisplayName": "Isolated pilot: addr",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation",
+              "policyAssignmentParameters": {},
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          },
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/virtualNetworks",
+                    "targetValue": "Microsoft.Network/virtualNetworks",
+                    "operator": "Equals"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Count",
+                    "expression": "Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]",
+                    "path": "properties.addressSpace.addressPrefixes[*]",
+                    "expressionValue": 1,
+                    "targetValue": 0,
+                    "operator": "Greater"
+                  }
+                ],
+                "reason": "Companion to aryon-deny-source-ip. The VirtualNetwork tag and source ASGs resolve to VNet and on-premises address space. Denying VNets and local network gateways whose space covers 14.15.16.17 keeps the IP out of those tags without banning them."
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-address-space-ip",
+              "policyDefinitionName": "aryon-deny-address-space-ip",
+              "policyDefinitionDisplayName": "Deny address spaces containing 14.15.16.17",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-address-space-ip",
+              "policyAssignmentName": "aryon-deny-address-space-ip",
+              "policyAssignmentDisplayName": "Deny address spaces containing 14.15.16.17",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+              "policyAssignmentParameters": {
+                "effect": "Deny"
+              },
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          }
+        ]
+      }
+    },
+    "requestId": "3d12a13c-6764-4ab0-b402-ba1479ad5119",
+    "correlationId": "3d12a13c-6764-4ab0-b402-ba1479ad5119"
+  },
+  "observedAtUtc": "2026-12-12T19:54:55.765797+00:00"
+}

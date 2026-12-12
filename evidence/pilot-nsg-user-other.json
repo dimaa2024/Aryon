@@ -1,0 +1,155 @@
+{
+  "status": 201,
+  "body": {
+    "name": "test-user-other",
+    "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other",
+    "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "provisioningState": "Updating",
+      "resourceGuid": "456d1dc7-9f73-44ab-a202-662be2dc923a",
+      "securityRules": [],
+      "defaultSecurityRules": [
+        {
+          "name": "AllowVnetInBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/AllowVnetInBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "VirtualNetwork",
+            "destinationAddressPrefix": "VirtualNetwork",
+            "priority": 65000,
+            "description": "Allow inbound traffic from all VMs in VNET",
+            "protocol": "*",
+            "access": "Allow",
+            "direction": "Inbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        },
+        {
+          "name": "AllowAzureLoadBalancerInBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "AzureLoadBalancer",
+            "destinationAddressPrefix": "*",
+            "priority": 65001,
+            "description": "Allow inbound traffic from azure load balancer",
+            "protocol": "*",
+            "access": "Allow",
+            "direction": "Inbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        },
+        {
+          "name": "DenyAllInBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/DenyAllInBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "*",
+            "destinationAddressPrefix": "*",
+            "priority": 65500,
+            "description": "Deny all inbound traffic",
+            "protocol": "*",
+            "access": "Deny",
+            "direction": "Inbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        },
+        {
+          "name": "AllowVnetOutBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/AllowVnetOutBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "VirtualNetwork",
+            "destinationAddressPrefix": "VirtualNetwork",
+            "priority": 65000,
+            "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+            "protocol": "*",
+            "access": "Allow",
+            "direction": "Outbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        },
+        {
+          "name": "AllowInternetOutBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/AllowInternetOutBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "*",
+            "destinationAddressPrefix": "Internet",
+            "priority": 65001,
+            "description": "Allow outbound traffic from all VMs to Internet",
+            "protocol": "*",
+            "access": "Allow",
+            "direction": "Outbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        },
+        {
+          "name": "DenyAllOutBound",
+          "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/defaultSecurityRules/DenyAllOutBound",
+          "etag": "W/\"9581a336-b983-4726-a030-521bc5a5bca4\"",
+          "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+          "properties": {
+            "provisioningState": "Updating",
+            "sourcePortRange": "*",
+            "destinationPortRange": "*",
+            "sourceAddressPrefix": "*",
+            "destinationAddressPrefix": "*",
+            "priority": 65500,
+            "description": "Deny all outbound traffic",
+            "protocol": "*",
+            "access": "Deny",
+            "direction": "Outbound",
+            "sourcePortRanges": [],
+            "destinationPortRanges": [],
+            "sourceAddressPrefixes": [],
+            "destinationAddressPrefixes": []
+          }
+        }
+      ]
+    }
+  },
+  "requestId": "1e630a57-5523-47db-8433-38a2d35f6b24",
+  "correlationId": "ac944e5b-8b87-44e0-a0a9-a3f52085ce85",
+  "observedAtUtc": "2026-12-12T19:12:12.726216+00:00"
+}

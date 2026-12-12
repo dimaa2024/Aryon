@@ -1,0 +1,71 @@
+{
+  "properties": {
+    "displayName": "Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)",
+    "description": "requestContext().identity exposes the caller object ID but not givenName/surname (Azure rejects those keys). Users with givenName Heinz OR surname Doofenshmirtz are resolved in Entra ID and their object IDs passed here.",
+    "policyType": "Custom",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": [
+          "Deny",
+          "Disabled"
+        ],
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Deny blocks the request; Audit only records it."
+        }
+      },
+      "blockedUserObjectIds": {
+        "type": "Array",
+        "defaultValue": [
+          "00000000-0000-0000-0000-000000000000"
+        ],
+        "metadata": {
+          "displayName": "Object IDs of users named Heinz / Doofenshmirtz",
+          "description": "Graph: users?$filter=givenName eq 'Heinz' or surname eq 'Doofenshmirtz'. Refresh on directory changes."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "value": "[tryGet(requestContext().identity, 'http://schemas.microsoft.com/identity/claims/objectidentifier')]",
+            "in": "[parameters('blockedUserObjectIds')]"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups"
+                  },
+                  {
+                    "count": {
+                      "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]"
+                    },
+                    "greater": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

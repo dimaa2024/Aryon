@@ -1,0 +1,40 @@
+{
+  "status": 201,
+  "body": {
+    "properties": {
+      "displayName": "Isolated pilot: user-other",
+      "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users",
+      "definitionVersion": "1.*.*",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other",
+      "parameters": {
+        "blockedUserObjectIds": {
+          "value": [
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        }
+      },
+      "metadata": {
+        "createdFor": "aryon-assessment-dima",
+        "createdBy": "5a888724-73ba-451f-a3e8-47f299c004c6",
+        "createdOn": "2026-12-12T19:12:55.0304182Z",
+        "updatedBy": null,
+        "updatedOn": null
+      },
+      "enforcementMode": "Default"
+    },
+    "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/providers/Microsoft.Authorization/policyAssignments/aryon-test-user-other",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "name": "aryon-test-user-other",
+    "systemData": {
+      "createdBy": "aldowskid@gmail.com",
+      "createdByType": "User",
+      "createdAt": "2026-12-12T19:12:55.0114313Z",
+      "lastModifiedBy": "aldowskid@gmail.com",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-12T19:12:55.0114313Z"
+    }
+  },
+  "requestId": "339c9e8b-86f1-432d-873d-e3311b72b6ee",
+  "correlationId": "339c9e8b-86f1-432d-873d-e3311b72b6ee",
+  "observedAtUtc": "2026-12-12T19:12:55.152442+00:00"
+}

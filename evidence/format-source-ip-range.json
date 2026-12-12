@@ -1,0 +1,28 @@
+{
+  "request": {
+    "name": "baseline",
+    "properties": {
+      "protocol": "Tcp",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "14.15.16.1-14.15.16.30"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "SecurityRuleInvalidAddressPrefix",
+        "message": "Security rule /subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-baseline/securityRules/baseline has invalid Address prefix. Value provided: 14.15.16.1-14.15.16.30",
+        "details": []
+      }
+    },
+    "requestId": "2be6f1bc-c165-4cb2-9244-41dd00d3ced5",
+    "correlationId": "6d4f3550-cf46-4950-b05d-c112eb2698ee"
+  },
+  "observedAtUtc": "2026-12-12T18:42:18.100364+00:00"
+}

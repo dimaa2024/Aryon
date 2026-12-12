@@ -1,0 +1,48 @@
+{
+  "case": "addr-lng-safe",
+  "policy": "addr",
+  "path": "localNetworkGateways",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/localNetworkGateways/test-lng-safe",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "location": "eastus",
+    "tags": {
+      "createdFor": "aryon-assessment-dima"
+    },
+    "properties": {
+      "gatewayIpAddress": "203.0.113.10",
+      "localNetworkAddressSpace": {
+        "addressPrefixes": [
+          "192.168.50.0/24"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "name": "test-lng-safe",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/localNetworkGateways/test-lng-safe",
+      "etag": "W/\"66ce3101-95e9-45a0-866e-9f4238df9869\"",
+      "type": "Microsoft.Network/localNetworkGateways",
+      "location": "eastus",
+      "tags": {
+        "createdFor": "aryon-assessment-dima"
+      },
+      "properties": {
+        "provisioningState": "Updating",
+        "resourceGuid": "f45615f5-8d43-4653-805a-68282391f5eb",
+        "localNetworkAddressSpace": {
+          "addressPrefixes": [
+            "192.168.50.0/24"
+          ]
+        },
+        "gatewayIpAddress": "203.0.113.10"
+      }
+    },
+    "requestId": "e5d26d29-ccb6-428e-814a-1ca4852e79a4",
+    "correlationId": "22e98682-ac1d-4ac3-9a3e-21182b2f5cdb"
+  },
+  "observedAtUtc": "2026-12-12T19:56:17.657525+00:00"
+}

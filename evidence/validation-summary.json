@@ -1,0 +1,15 @@
+{
+  "generatedAtUtc": "2026-12-12T19:57:04.214169+00:00",
+  "results": {
+    "total": 41,
+    "passed": 41,
+    "failedCases": [],
+    "byPolicy": {
+      "addr": 5,
+      "ip": 23,
+      "udp": 9,
+      "user": 4
+    }
+  },
+  "retriedCases": []
+}

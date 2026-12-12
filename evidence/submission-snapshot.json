@@ -1,0 +1,155 @@
+{
+  "capturedAtUtc": "2026-12-12T19:57:04.098492+00:00",
+  "subscriptionId": "77530460-253e-44f1-8c44-56bf67743cf1",
+  "tenantId": "77ba7f29-78e7-421e-83e1-9638392d0dc4",
+  "definitions": [
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-inbound-udp",
+      "name": "aryon-deny-inbound-udp",
+      "mode": "All",
+      "matchesLocalPolicyRule": true
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-source-ip",
+      "name": "aryon-deny-source-ip",
+      "mode": "All",
+      "matchesLocalPolicyRule": true
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-address-space-ip",
+      "name": "aryon-deny-address-space-ip",
+      "mode": "All",
+      "matchesLocalPolicyRule": true
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users",
+      "name": "aryon-deny-prohibited-users",
+      "mode": "All",
+      "matchesLocalPolicyRule": true
+    }
+  ],
+  "subscriptionAssignments": [
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-inbound-udp",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+      "enforcementMode": "Default",
+      "parameters": {
+        "effect": {
+          "value": "Deny"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-source-ip",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+      "enforcementMode": "Default",
+      "parameters": {
+        "effect": {
+          "value": "Deny"
+        },
+        "blockedSourceTags": {
+          "value": [
+            "Internet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-address-space-ip",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+      "enforcementMode": "Default",
+      "parameters": {
+        "effect": {
+          "value": "Deny"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyAssignments/aryon-deny-prohibited-users",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1",
+      "enforcementMode": "Default",
+      "parameters": {
+        "effect": {
+          "value": "Deny"
+        },
+        "blockedUserObjectIds": {
+          "value": [
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        }
+      }
+    }
+  ],
+  "pilotAssignments": [
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/providers/Microsoft.Authorization/policyAssignments/aryon-test-udp",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp",
+      "parameters": {}
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip/providers/Microsoft.Authorization/policyAssignments/aryon-test-ip",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-ip",
+      "parameters": {
+        "blockedSourceTags": {
+          "value": [
+            "Internet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/providers/Microsoft.Authorization/policyAssignments/aryon-test-user",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user",
+      "parameters": {
+        "blockedUserObjectIds": {
+          "value": [
+            "5a888724-73ba-451f-a3e8-47f299c004c6"
+          ]
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Authorization/policyAssignments/aryon-test-addr",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation",
+      "parameters": {}
+    },
+    {
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other/providers/Microsoft.Authorization/policyAssignments/aryon-test-user-other",
+      "scope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user-other",
+      "parameters": {
+        "blockedUserObjectIds": {
+          "value": [
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        }
+      }
+    }
+  ],
+  "testNsgs": [
+    {
+      "name": "test-baseline",
+      "nicAttachmentCount": 0,
+      "subnetAttachmentCount": 0
+    },
+    {
+      "name": "test-ip",
+      "nicAttachmentCount": 0,
+      "subnetAttachmentCount": 0
+    },
+    {
+      "name": "test-udp",
+      "nicAttachmentCount": 0,
+      "subnetAttachmentCount": 0
+    },
+    {
+      "name": "test-user",
+      "nicAttachmentCount": 0,
+      "subnetAttachmentCount": 0
+    },
+    {
+      "name": "test-user-other",
+      "nicAttachmentCount": 0,
+      "subnetAttachmentCount": 0
+    }
+  ]
+}

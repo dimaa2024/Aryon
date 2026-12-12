@@ -1,0 +1,28 @@
+{
+  "request": {
+    "name": "baseline",
+    "properties": {
+      "protocol": "17",
+      "direction": "Inbound",
+      "access": "Allow",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "10.0.0.1/32"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "SecurityRuleInvalidProtocol",
+        "message": "Security rule has invalid Protocol. Value provided: 17 Allowed values: Icmp,Tcp,Udp,Esp,Ah,Icmpv6,*.",
+        "details": []
+      }
+    },
+    "requestId": "06dd1ac9-f372-4b3f-af27-7c748f0e8da7",
+    "correlationId": "3770afb4-8308-4dde-8105-80cde221e74e"
+  },
+  "observedAtUtc": "2026-12-12T18:42:17.529181+00:00"
+}

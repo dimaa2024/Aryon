@@ -1,0 +1,72 @@
+{
+  "properties": {
+    "displayName": "Deny address spaces containing 14.15.16.17",
+    "description": "Companion to aryon-deny-source-ip. The VirtualNetwork tag and source ASGs resolve to VNet and on-premises address space. Denying VNets and local network gateways whose space covers 14.15.16.17 keeps the IP out of those tags without banning them.",
+    "policyType": "Custom",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": [
+          "Deny",
+          "Audit",
+          "Disabled"
+        ],
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Deny blocks the request; Audit only records it."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/virtualNetworks"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]",
+                  "where": {
+                    "value": "[ipRangeContains(if(and(not(empty(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'))), contains(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), ':'))), current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                    "equals": true
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/localNetworkGateways"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]",
+                  "where": {
+                    "value": "[ipRangeContains(if(and(not(empty(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'))), contains(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), ':'))), current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                    "equals": true
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

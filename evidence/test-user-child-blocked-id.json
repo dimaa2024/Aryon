@@ -1,0 +1,79 @@
+{
+  "case": "user-child-blocked-id",
+  "policy": "user",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/securityRules/child",
+  "expected": "deny",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Tcp",
+      "direction": "Inbound",
+      "access": "Deny",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "10.0.0.1/32"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "RequestDisallowedByPolicy",
+        "target": "child",
+        "message": "Resource 'child' was disallowed by policy. Policy identifiers: '[{\"policyAssignment\":{\"name\":\"Isolated pilot: user\",\"id\":\"/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/providers/Microsoft.Authorization/policyAssignments/aryon-test-user\"},\"policyDefinition\":{\"name\":\"Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)\",\"id\":\"/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users\",\"version\":\"1.0.0\"}}]'.",
+        "additionalInfo": [
+          {
+            "type": "PolicyViolation",
+            "info": {
+              "evaluationDetails": {
+                "evaluatedExpressions": [
+                  {
+                    "result": "True",
+                    "expressionKind": "Value",
+                    "expression": "[tryGet(requestContext().identity, 'http://schemas.microsoft.com/identity/claims/objectidentifier')]",
+                    "expressionValue": "5a888724-73ba-451f-a3e8-47f299c004c6",
+                    "targetValue": [
+                      "5a888724-73ba-451f-a3e8-47f299c004c6"
+                    ],
+                    "operator": "In"
+                  },
+                  {
+                    "result": "True",
+                    "expressionKind": "Field",
+                    "expression": "type",
+                    "path": "type",
+                    "expressionValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "targetValue": "Microsoft.Network/networkSecurityGroups/securityRules",
+                    "operator": "Equals"
+                  }
+                ]
+              },
+              "policyDefinitionId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/providers/Microsoft.Authorization/policyDefinitions/aryon-deny-prohibited-users",
+              "policyDefinitionName": "aryon-deny-prohibited-users",
+              "policyDefinitionDisplayName": "Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)",
+              "policyDefinitionVersion": "1.0.0",
+              "policyDefinitionEffect": "Deny",
+              "policyAssignmentId": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user/providers/Microsoft.Authorization/policyAssignments/aryon-test-user",
+              "policyAssignmentName": "aryon-test-user",
+              "policyAssignmentDisplayName": "Isolated pilot: user",
+              "policyAssignmentScope": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-user",
+              "policyAssignmentParameters": {
+                "blockedUserObjectIds": [
+                  "5a888724-73ba-451f-a3e8-47f299c004c6"
+                ]
+              },
+              "policyExemptionIds": [],
+              "policyEnrollmentIds": []
+            }
+          }
+        ]
+      }
+    },
+    "requestId": "8cd7867d-be6b-4a6e-a18c-6b550529c23e",
+    "correlationId": "8cd7867d-be6b-4a6e-a18c-6b550529c23e"
+  },
+  "observedAtUtc": "2026-12-12T19:56:37.577530+00:00"
+}

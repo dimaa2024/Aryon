@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "InvalidRequestContextIdentityExpression",
+      "message": "The policy definition 'aryon-identity-probe' is invalid. The language expression property 'givenName, surname, given_name, family_name, http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname, http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname' is not supported for 'requestContext().identity'."
+    }
+  },
+  "requestId": "71117a0b-1b11-4089-a8d6-05d020c776b9",
+  "correlationId": "71117a0b-1b11-4089-a8d6-05d020c776b9"
+}

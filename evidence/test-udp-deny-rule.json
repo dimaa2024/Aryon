@@ -1,0 +1,47 @@
+{
+  "case": "udp-deny-rule",
+  "policy": "udp",
+  "path": "child",
+  "url": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/child",
+  "expected": "allow",
+  "passed": true,
+  "request": {
+    "properties": {
+      "protocol": "Udp",
+      "direction": "Inbound",
+      "access": "Deny",
+      "priority": 1000,
+      "sourcePortRange": "*",
+      "destinationPortRange": "443",
+      "destinationAddressPrefix": "*",
+      "sourceAddressPrefix": "10.0.0.1/32"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "name": "child",
+      "id": "/subscriptions/77530460-253e-44f1-8c44-56bf67743cf1/resourceGroups/aryon-policy-validation/providers/Microsoft.Network/networkSecurityGroups/test-udp/securityRules/child",
+      "etag": "W/\"2bf86bb6-1688-4bf7-900f-1d3b903775b8\"",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "properties": {
+        "provisioningState": "Updating",
+        "sourcePortRange": "*",
+        "destinationPortRange": "443",
+        "sourceAddressPrefix": "10.0.0.1/32",
+        "destinationAddressPrefix": "*",
+        "priority": 1000,
+        "protocol": "Udp",
+        "access": "Deny",
+        "direction": "Inbound",
+        "sourcePortRanges": [],
+        "destinationPortRanges": [],
+        "sourceAddressPrefixes": [],
+        "destinationAddressPrefixes": []
+      }
+    },
+    "requestId": "e6ddb58f-be1c-4a68-aa83-310f66020d17",
+    "correlationId": "081606e7-545c-4449-98aa-0cb399a86558"
+  },
+  "observedAtUtc": "2026-12-12T19:47:18.807016+00:00"
+}

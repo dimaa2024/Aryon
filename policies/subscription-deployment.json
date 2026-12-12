@@ -1,0 +1,519 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "blockedSourceTags": {
+      "type": "array",
+      "defaultValue": [
+        "Internet"
+      ]
+    },
+    "blockedUserObjectIds": {
+      "type": "array",
+      "defaultValue": [
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "enforcementMode": {
+      "type": "string",
+      "defaultValue": "Default",
+      "allowedValues": [
+        "Default",
+        "DoNotEnforce"
+      ]
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Authorization/policyDefinitions",
+      "apiVersion": "2023-04-01",
+      "name": "aryon-deny-inbound-udp",
+      "properties": {
+        "displayName": "Deny inbound UDP allow rules",
+        "description": "Denies NSG security rules (child resource or inline in an NSG) that Allow Inbound traffic with protocol UDP or Any (*). Everything else is allowed.",
+        "policyType": "Custom",
+        "mode": "All",
+        "metadata": {
+          "category": "Network",
+          "version": "1.0.0"
+        },
+        "parameters": {
+          "effect": {
+            "type": "String",
+            "defaultValue": "Deny",
+            "allowedValues": [
+              "Deny",
+              "Audit",
+              "Disabled"
+            ],
+            "metadata": {
+              "displayName": "Effect",
+              "description": "Deny blocks the request; Audit only records it."
+            }
+          }
+        },
+        "policyRule": {
+          "if": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                        "equals": "Inbound"
+                      },
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                        "equals": "Allow"
+                      },
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/protocol",
+                        "in": [
+                          "Udp",
+                          "*"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups"
+                  },
+                  {
+                    "count": {
+                      "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+                      "where": {
+                        "allOf": [
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].direction",
+                            "equals": "Inbound"
+                          },
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].access",
+                            "equals": "Allow"
+                          },
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].protocol",
+                            "in": [
+                              "Udp",
+                              "*"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "greater": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "effect": "[[parameters('effect')]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyAssignments",
+      "apiVersion": "2024-04-01",
+      "name": "aryon-deny-inbound-udp",
+      "dependsOn": [
+        "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-inbound-udp')]"
+      ],
+      "properties": {
+        "displayName": "Deny inbound UDP allow rules",
+        "policyDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-inbound-udp')]",
+        "enforcementMode": "[parameters('enforcementMode')]",
+        "parameters": {}
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyDefinitions",
+      "apiVersion": "2023-04-01",
+      "name": "aryon-deny-source-ip",
+      "properties": {
+        "displayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+        "description": "Denies Inbound Allow NSG rules whose source contains 14.15.16.17: the literal, any CIDR covering it, the same inside sourceAddressPrefixes[], the wildcard, or a listed tag (default: Internet). Companion policy aryon-deny-address-space-ip closes the VirtualNetwork-tag / ASG path.",
+        "policyType": "Custom",
+        "mode": "All",
+        "metadata": {
+          "category": "Network",
+          "version": "1.0.0"
+        },
+        "parameters": {
+          "effect": {
+            "type": "String",
+            "defaultValue": "Deny",
+            "allowedValues": [
+              "Deny",
+              "Audit",
+              "Disabled"
+            ],
+            "metadata": {
+              "displayName": "Effect",
+              "description": "Deny blocks the request; Audit only records it."
+            }
+          },
+          "blockedSourceTags": {
+            "type": "Array",
+            "defaultValue": [
+              "Internet"
+            ],
+            "metadata": {
+              "displayName": "Source tags that include 14.15.16.17",
+              "description": "Internet always includes public IPs. Add a service tag only if current service-tag data shows it covers the IP."
+            }
+          }
+        },
+        "policyRule": {
+          "if": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                        "equals": "Inbound"
+                      },
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                        "equals": "Allow"
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "value": "[[coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), '')]",
+                                "equals": "*"
+                              },
+                              {
+                                "value": "[[coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), '')]",
+                                "in": "[[parameters('blockedSourceTags')]"
+                              },
+                              {
+                                "value": "[[ipRangeContains(if(and(not(empty(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''))), contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ':'))), coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                                "equals": true
+                              }
+                            ]
+                          },
+                          {
+                            "count": {
+                              "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
+                              "where": {
+                                "anyOf": [
+                                  {
+                                    "value": "[[current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]')]",
+                                    "equals": "*"
+                                  },
+                                  {
+                                    "value": "[[current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]')]",
+                                    "in": "[[parameters('blockedSourceTags')]"
+                                  },
+                                  {
+                                    "value": "[[ipRangeContains(if(and(not(empty(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'))), contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), ':'))), current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                                    "equals": true
+                                  }
+                                ]
+                              }
+                            },
+                            "greater": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups"
+                  },
+                  {
+                    "count": {
+                      "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+                      "where": {
+                        "allOf": [
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].direction",
+                            "equals": "Inbound"
+                          },
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].access",
+                            "equals": "Allow"
+                          },
+                          {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "value": "[[coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), '')]",
+                                    "equals": "*"
+                                  },
+                                  {
+                                    "value": "[[coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), '')]",
+                                    "in": "[[parameters('blockedSourceTags')]"
+                                  },
+                                  {
+                                    "value": "[[ipRangeContains(if(and(not(empty(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''))), contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '.'), contains('0123456789', substring(concat(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), ' '), 0, 1)), not(contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), ':'))), coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '0.0.0.0/32'), '14.15.16.17')]",
+                                    "equals": true
+                                  }
+                                ]
+                              },
+                              {
+                                "count": {
+                                  "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
+                                  "where": {
+                                    "anyOf": [
+                                      {
+                                        "value": "[[current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]')]",
+                                        "equals": "*"
+                                      },
+                                      {
+                                        "value": "[[current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]')]",
+                                        "in": "[[parameters('blockedSourceTags')]"
+                                      },
+                                      {
+                                        "value": "[[ipRangeContains(if(and(not(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'))), contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), ':'))), current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                                        "equals": true
+                                      }
+                                    ]
+                                  }
+                                },
+                                "greater": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "greater": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "effect": "[[parameters('effect')]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyAssignments",
+      "apiVersion": "2024-04-01",
+      "name": "aryon-deny-source-ip",
+      "dependsOn": [
+        "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-source-ip')]"
+      ],
+      "properties": {
+        "displayName": "Deny inbound allow rules whose source covers 14.15.16.17",
+        "policyDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-source-ip')]",
+        "enforcementMode": "[parameters('enforcementMode')]",
+        "parameters": {
+          "blockedSourceTags": {
+            "value": "[parameters('blockedSourceTags')]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyDefinitions",
+      "apiVersion": "2023-04-01",
+      "name": "aryon-deny-address-space-ip",
+      "properties": {
+        "displayName": "Deny address spaces containing 14.15.16.17",
+        "description": "Companion to aryon-deny-source-ip. The VirtualNetwork tag and source ASGs resolve to VNet and on-premises address space. Denying VNets and local network gateways whose space covers 14.15.16.17 keeps the IP out of those tags without banning them.",
+        "policyType": "Custom",
+        "mode": "All",
+        "metadata": {
+          "category": "Network",
+          "version": "1.0.0"
+        },
+        "parameters": {
+          "effect": {
+            "type": "String",
+            "defaultValue": "Deny",
+            "allowedValues": [
+              "Deny",
+              "Audit",
+              "Disabled"
+            ],
+            "metadata": {
+              "displayName": "Effect",
+              "description": "Deny blocks the request; Audit only records it."
+            }
+          }
+        },
+        "policyRule": {
+          "if": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/virtualNetworks"
+                  },
+                  {
+                    "count": {
+                      "field": "Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]",
+                      "where": {
+                        "value": "[[ipRangeContains(if(and(not(empty(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'))), contains(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), ':'))), current('Microsoft.Network/virtualNetworks/addressSpace.addressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                        "equals": true
+                      }
+                    },
+                    "greater": 0
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/localNetworkGateways"
+                  },
+                  {
+                    "count": {
+                      "field": "Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]",
+                      "where": {
+                        "value": "[[ipRangeContains(if(and(not(empty(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'))), contains(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), '.'), contains('0123456789', substring(concat(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), ' '), 0, 1)), not(contains(current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), ':'))), current('Microsoft.Network/localNetworkGateways/localNetworkAddressSpace.addressPrefixes[*]'), '0.0.0.0/32'), '14.15.16.17')]",
+                        "equals": true
+                      }
+                    },
+                    "greater": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "effect": "[[parameters('effect')]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyAssignments",
+      "apiVersion": "2024-04-01",
+      "name": "aryon-deny-address-space-ip",
+      "dependsOn": [
+        "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-address-space-ip')]"
+      ],
+      "properties": {
+        "displayName": "Deny address spaces containing 14.15.16.17",
+        "policyDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-address-space-ip')]",
+        "enforcementMode": "[parameters('enforcementMode')]",
+        "parameters": {}
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyDefinitions",
+      "apiVersion": "2023-04-01",
+      "name": "aryon-deny-prohibited-users",
+      "properties": {
+        "displayName": "Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)",
+        "description": "requestContext().identity exposes the caller object ID but not givenName/surname (Azure rejects those keys). Users with givenName Heinz OR surname Doofenshmirtz are resolved in Entra ID and their object IDs passed here.",
+        "policyType": "Custom",
+        "mode": "All",
+        "metadata": {
+          "category": "Network",
+          "version": "1.0.0"
+        },
+        "parameters": {
+          "effect": {
+            "type": "String",
+            "defaultValue": "Deny",
+            "allowedValues": [
+              "Deny",
+              "Disabled"
+            ],
+            "metadata": {
+              "displayName": "Effect",
+              "description": "Deny blocks the request; Audit only records it."
+            }
+          },
+          "blockedUserObjectIds": {
+            "type": "Array",
+            "defaultValue": [
+              "00000000-0000-0000-0000-000000000000"
+            ],
+            "metadata": {
+              "displayName": "Object IDs of users named Heinz / Doofenshmirtz",
+              "description": "Graph: users?$filter=givenName eq 'Heinz' or surname eq 'Doofenshmirtz'. Refresh on directory changes."
+            }
+          }
+        },
+        "policyRule": {
+          "if": {
+            "allOf": [
+              {
+                "value": "[[tryGet(requestContext().identity, 'http://schemas.microsoft.com/identity/claims/objectidentifier')]",
+                "in": "[[parameters('blockedUserObjectIds')]"
+              },
+              {
+                "anyOf": [
+                  {
+                    "field": "type",
+                    "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "field": "type",
+                        "equals": "Microsoft.Network/networkSecurityGroups"
+                      },
+                      {
+                        "count": {
+                          "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]"
+                        },
+                        "greater": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "effect": "[[parameters('effect')]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/policyAssignments",
+      "apiVersion": "2024-04-01",
+      "name": "aryon-deny-prohibited-users",
+      "dependsOn": [
+        "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-prohibited-users')]"
+      ],
+      "properties": {
+        "displayName": "Deny security rule writes by Heinz / Doofenshmirtz (object-ID list)",
+        "policyDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/policyDefinitions', 'aryon-deny-prohibited-users')]",
+        "enforcementMode": "[parameters('enforcementMode')]",
+        "parameters": {
+          "blockedUserObjectIds": {
+            "value": "[parameters('blockedUserObjectIds')]"
+          }
+        }
+      }
+    }
+  ]
+}
